@@ -1,1 +1,0 @@
-[Introduction](https://github.com/meanbeanlib/meanbean/wiki#introduction)
