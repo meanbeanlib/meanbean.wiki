@@ -70,15 +70,15 @@ If you think we've missed a "standard" type, please let us know and we'll add it
 When Mean Bean encounters a property type it does not recognize, it cannot use any of the Factories it ships with. For example, when testing the Person class, the Address would not be recognized:
 ```
 class Person {  
-	private Address address;
+    private Address address;
 
-	public void setAddress(Address address) {
-		this.address = address;
-	} 
+    public void setAddress(Address address) {
+        this.address = address;
+    } 
 
-	public Address getAddress() {
-		return address;
-	}
+    public Address getAddress() {
+        return address;
+    }
 }
 ```
 In this situation, Mean Bean will try to create a special Factory on-the-fly based on the unrecognized type. This special Factory will create a new instance of the type (e.g. 
@@ -94,14 +94,14 @@ BeanVerifications.verifyBean(MyJavaBeanDomainObject.class);
 The number of times each getter/setter pair is tested can be altered for all classes by setting the iterations on the BeanTesterBuilder instance before invoking the testBean method on any class you want to test. The following example changes the number of iterations to 75, meaning that each getter/setter pair of MyJavaBeanDomainObject and AnotherJavaBeanDomainObject is tested 75 times:
 ```
 BeanVerifications.verifyThat(EmployeeId.class)
-		.with(builder -> builder.setDefaultIterations(75))
-		.isValidJavaBean();
+    .with(builder -> builder.setDefaultIterations(75))
+    .isValidJavaBean();
 ```
 
 ### Ignoring a Property
 You can instruct Mean Bean to ignore (do not test) a named getter/setter pair ("property") like this:
 ```
 BeanVerifications.verifyThat(EmployeeId.class)
-		.with(builder -> builder.addIgnoredProperty(EmployeeId.class, EmployeeId::getId))
-		.isValidJavaBean();
+    .with(builder -> builder.addIgnoredProperty(EmployeeId.class, EmployeeId::getId))
+    .isValidJavaBean();
 ```
