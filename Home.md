@@ -105,3 +105,7 @@ BeanVerifications.verifyThat(EmployeeId.class)
     .with(builder -> builder.addIgnoredProperty(EmployeeId.class, EmployeeId::getId))
     .isValidJavaBean();
 ```
+
+## Old User Guide
+
+Old [Mean Bean 2.0 User Guide](https://github.com/meanbeanlib/meanbean/blob/user-guide-2.0.pdf/Mean_Bean_2.0.3_User_Guide.pdf) may be helpful.
