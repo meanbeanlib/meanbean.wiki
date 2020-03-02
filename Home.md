@@ -87,22 +87,22 @@ Address), set all of its public properties, and use it as test data. This will o
 ### Default Behaviour
 The following example uses the BeanTester default behavior. It tests that the public getter/setter method pairs of the class MyJavaBeanDomainObject function correctly. The default behavior of the BeanVerifications is to test each and every public getter and setter method pair with randomly generated values n times. The default value of n is 100. 
 ```
-BeanVerifications.verifyBean(MyJavaBeanDomainObject.class);
+BeanVerification.verifyBean(MyJavaBeanDomainObject.class);
 ```
 
 ### Configuring the Number of Tests-­Per-­Property
 The number of times each getter/setter pair is tested can be altered for all classes by setting the iterations on the BeanTesterBuilder instance before invoking the testBean method on any class you want to test. The following example changes the number of iterations to 75, meaning that each getter/setter pair of MyJavaBeanDomainObject and AnotherJavaBeanDomainObject is tested 75 times:
 ```
-BeanVerifications.verifyThat(EmployeeId.class)
-    .with(builder -> builder.setDefaultIterations(75))
+BeanVerification.verifyThat(EmployeeId.class)
+    .with(customizer -> customizer.setDefaultIterations(75))
     .isValidJavaBean();
 ```
 
 ### Ignoring a Property
 You can instruct Mean Bean to ignore (do not test) a named getter/setter pair ("property") like this:
 ```
-BeanVerifications.verifyThat(EmployeeId.class)
-    .with(builder -> builder.addIgnoredProperty(EmployeeId.class, EmployeeId::getId))
+BeanVerification.verifyThat(EmployeeId.class)
+    .with(customizer -> customizer.addIgnoredProperty(EmployeeId::getId))
     .isValidJavaBean();
 ```
 
