@@ -21,24 +21,24 @@ At present Mean Bean provides these main features:
 Mean Bean is not tied into any specific testing or unit testing framework. When Mean Bean detects a test failure, it ultimately just throws a standard java.lang.AssertionError with an appropriate message.
 
 ### Using Mean Bean With JUnit
-To use Mean Bean in a JUnit test, simply call it. For example, this JUnit example test uses a BeanVerifications to test:
+To use Mean Bean in a JUnit test, simply call it. For example, this JUnit example test uses a BeanVerification to test:
 * the public getter and setter methods of the class
 * equals, hashCode and toString methods
 
 ```
 @Test
 public void testBeean() {     
-    BeanVerifications.verifyBean(MyJavaBeanDomainObject.class); 
+    BeanVerification.verifyBean(MyJavaBeanDomainObject.class); 
 }
 ```
 
 ## Testing Setter/Getter Methods
 ### Introduction
 
-You can easily test the getter and setter methods of a class using Mean Bean's BeanVerifications or its underlying BeanTester. Pass the class in question to the `verifyBean()` method and Mean Bean will throw an AssertionError if any getter or setter methods behave unexpectedly. Currently Mean Bean only tests properties that have both a public getter and setter method. We will extend test coverage to include reduced levels of visibility in the future.
+You can easily test the getter and setter methods of a class using Mean Bean's BeanVerification or its underlying BeanTester. Pass the class in question to the `verifyBean()` method and Mean Bean will throw an AssertionError if any getter or setter methods behave unexpectedly. Currently Mean Bean only tests properties that have both a public getter and setter method. We will extend test coverage to include reduced levels of visibility in the future.
 
 ### Algorithm
-The BeanVerifications.verifyBean method implements the following algorithm:
+The BeanVerification.verifyBean method implements the following algorithm:
 ```
 for i in 1 .. n:
     for each property in public getter/setter method pairs:
@@ -85,7 +85,7 @@ In this situation, Mean Bean will try to create a special Factory on-the-fly bas
 Address), set all of its public properties, and use it as test data. This will only be possible if the type has a no-arg constructor. If Mean Bean succeeds in instantiating an instance of the unrecognized type, it logs a warning. If you find that Mean Bean is failing to recognize what you believe is a standard type, please let us know and we will add it. If the unrecognized type does not have a no-arg constructor, an exception will be thrown instructing you to register a custom Factory. Creation and registration of custom Factories is covered later in this guide.
 
 ### Default Behaviour
-The following example uses the BeanTester default behavior. It tests that the public getter/setter method pairs of the class MyJavaBeanDomainObject function correctly. The default behavior of the BeanVerifications is to test each and every public getter and setter method pair with randomly generated values n times. The default value of n is 100. 
+The following example uses the BeanTester default behavior. It tests that the public getter/setter method pairs of the class MyJavaBeanDomainObject function correctly. The default behavior of the BeanVerification is to test each and every public getter and setter method pair with randomly generated values n times. The default value of n is 100. 
 ```
 BeanVerification.verifyBean(MyJavaBeanDomainObject.class);
 ```
